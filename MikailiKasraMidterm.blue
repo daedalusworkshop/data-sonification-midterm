@@ -72,7 +72,7 @@
   av3h oscili kmaster * 0.07, iC3 * 2, 1
 
   adrone = av1 + av2 + av3 + av4 + av5 + av6 + av1h + av3h
-  chnmix adrone, "bus"</instrumentText>
+  chnmix adrone, &quot;bus&quot;</instrumentText>
         <opcodeList/>
       </instrument>
     </instrumentAssignment>
@@ -82,8 +82,7 @@
         <comment></comment>
         <globalOrc></globalOrc>
         <globalSco></globalSco>
-        <instrumentText>
-  iamt  = (p4 + 0.98) / (2.85 + 0.98) * $AMP_SCALE.
+        <instrumentText>  iamt  = (p4 + 0.98) / (2.85 + 0.98) * $AMP_SCALE.
   iamt  = (iamt &lt; 0 ? 0 : iamt)
 
   ifraw  = (p5 &lt;    81 ?    81 : (p5 &gt; 28969 ? 28969 : p5))
@@ -113,7 +112,7 @@
   aup   oscili  kenv * 0.55, ifreq * idetup, 1
   adn   oscili  kenv * 0.55, ifreq * idetdn, 1
   asig  = (aup + adn) * aclick
-  chnmix asig, "bus"</instrumentText>
+  chnmix asig, &quot;bus&quot;</instrumentText>
         <opcodeList/>
       </instrument>
     </instrumentAssignment>
@@ -123,7 +122,7 @@
         <comment></comment>
         <globalOrc></globalOrc>
         <globalSco></globalSco>
-        <instrumentText>  abus    chnget  "bus"
+        <instrumentText>  abus    chnget  &quot;bus&quot;
   acmp    compress abus, abus, 0, $COMP_KNEE_LO., $COMP_KNEE_HI., $COMP_RATIO., 0.01, 0.2, 0.05
   adry    = acmp * $MAKEUP_GAIN.
 
@@ -133,7 +132,7 @@
 
   kfade   linseg  1, 58, 1, 10, 0
   out     amix * kfade
-  chnclear "bus"</instrumentText>
+  chnclear &quot;bus&quot;</instrumentText>
         <opcodeList/>
       </instrument>
     </instrumentAssignment>
@@ -142,12 +141,64 @@
     <enabled>true</enabled>
     <extraRenderTime>0.0</extraRenderTime>
     <channelList listName='Orchestra' list='channels'>
-      <channel><name>1</name><outChannel>Master</outChannel><level>0.0</level><muted>false</muted><solo>false</solo><effectsChain bin='pre'/><effectsChain bin='post'/></channel>
-      <channel><name>2</name><outChannel>Master</outChannel><level>0.0</level><muted>false</muted><solo>false</solo><effectsChain bin='pre'/><effectsChain bin='post'/></channel>
-      <channel><name>99</name><outChannel>Master</outChannel><level>0.0</level><muted>false</muted><solo>false</solo><effectsChain bin='pre'/><effectsChain bin='post'/></channel>
+      <channel>
+        <name>1</name>
+        <outChannel>Master</outChannel>
+        <level>0.0</level>
+        <muted>false</muted>
+        <solo>false</solo>
+        <effectsChain bin='pre'/>
+        <effectsChain bin='post'/>
+        <parameter uniqueId='716734283' name='Volume' label='dB' min='-96.0' max='12.0' bdresolution='-1' automationEnabled='false' value='0.0'>
+          <line name='' version='2' max='12.0' min='-96.0' bdresolution='-1' color='-8355712' rightBound='false' endPointsLinked='false'>
+            <linePoint x='0.0' y='0.0'/>
+          </line>
+        </parameter>
+      </channel>
+      <channel>
+        <name>2</name>
+        <outChannel>Master</outChannel>
+        <level>0.0</level>
+        <muted>false</muted>
+        <solo>false</solo>
+        <effectsChain bin='pre'/>
+        <effectsChain bin='post'/>
+        <parameter uniqueId='716734285' name='Volume' label='dB' min='-96.0' max='12.0' bdresolution='-1' automationEnabled='false' value='0.0'>
+          <line name='' version='2' max='12.0' min='-96.0' bdresolution='-1' color='-8355712' rightBound='false' endPointsLinked='false'>
+            <linePoint x='0.0' y='0.0'/>
+          </line>
+        </parameter>
+      </channel>
+      <channel>
+        <name>99</name>
+        <outChannel>Master</outChannel>
+        <level>0.0</level>
+        <muted>false</muted>
+        <solo>false</solo>
+        <effectsChain bin='pre'/>
+        <effectsChain bin='post'/>
+        <parameter uniqueId='716734287' name='Volume' label='dB' min='-96.0' max='12.0' bdresolution='-1' automationEnabled='false' value='0.0'>
+          <line name='' version='2' max='12.0' min='-96.0' bdresolution='-1' color='-8355712' rightBound='false' endPointsLinked='false'>
+            <linePoint x='0.0' y='0.0'/>
+          </line>
+        </parameter>
+      </channel>
     </channelList>
     <channelList listName='SubChannels' list='subChannels'/>
-    <channel><name>Master</name><outChannel>Master</outChannel><level>0.0</level><muted>false</muted><solo>false</solo><effectsChain bin='pre'/><effectsChain bin='post'/></channel>
+    <channel>
+      <name>Master</name>
+      <outChannel>Master</outChannel>
+      <level>0.0</level>
+      <muted>false</muted>
+      <solo>false</solo>
+      <effectsChain bin='pre'/>
+      <effectsChain bin='post'/>
+      <parameter uniqueId='716734289' name='Volume' label='dB' min='-96.0' max='12.0' bdresolution='-1' automationEnabled='false' value='0.0'>
+        <line name='' version='2' max='12.0' min='-96.0' bdresolution='-1' color='-8355712' rightBound='false' endPointsLinked='false'>
+          <linePoint x='0.0' y='0.0'/>
+        </line>
+      </parameter>
+    </channel>
   </mixer>
   <tables>f1 0 4096 10   1.000 0.622 0.091 0.109 0.018 0.009 0.004 0.010 0.002 0.001 0.001 0.000 0.001 0.001
 f2 0 4096 10 1</tables>
@@ -171,7 +222,18 @@ f2 0 4096 10 1</tables>
     <commandLine>csound -odac -d -W</commandLine>
     <commandLineEnabled>false</commandLineEnabled>
     <commandLineOverride>false</commandLineOverride>
-    <liveObjectBins columns='1' rows='8'><bin><null/><null/><null/><null/><null/><null/><null/><null/></bin></liveObjectBins>
+    <liveObjectBins columns='1' rows='8'>
+      <bin>
+        <null/>
+        <null/>
+        <null/>
+        <null/>
+        <null/>
+        <null/>
+        <null/>
+        <null/>
+      </bin>
+    </liveObjectBins>
     <liveObjectSetList/>
     <repeat>4</repeat>
     <tempo>60</tempo>
@@ -179,8 +241,20 @@ f2 0 4096 10 1</tables>
     <liveCodeText></liveCodeText>
   </liveData>
   <score>
-    <tempo><enabled>false</enabled><visible>false</visible><line name='' version='2' max='240.0' min='30.0' bdresolution='-1' color='-8355712' rightBound='false' endPointsLinked='false'><linePoint x='0.0' y='60.0'/></line></tempo>
-    <timeState><pixelSecond>16</pixelSecond><snapEnabled>true</snapEnabled><snapValue>1.0</snapValue><timeDisplay>0</timeDisplay><timeUnit>5</timeUnit></timeState>
+    <tempo>
+      <enabled>false</enabled>
+      <visible>false</visible>
+      <line name='' version='2' max='240.0' min='30.0' bdresolution='-1' color='-8355712' rightBound='false' endPointsLinked='false'>
+        <linePoint x='0.0' y='60.0'/>
+      </line>
+    </tempo>
+    <timeState>
+      <pixelSecond>16</pixelSecond>
+      <snapEnabled>true</snapEnabled>
+      <snapValue>1.0</snapValue>
+      <timeDisplay>0</timeDisplay>
+      <timeUnit>5</timeUnit>
+    </timeState>
     <noteProcessorChain/>
     <soundObject type='blue.soundObject.PolyObject'>
       <subjectiveDuration>68.0</subjectiveDuration>
@@ -191,7 +265,13 @@ f2 0 4096 10 1</tables>
       <repeatPoint>-1.0</repeatPoint>
       <noteProcessorChain/>
       <defaultHeightIndex>0</defaultHeightIndex>
-      <timeState><pixelSecond>64</pixelSecond><snapEnabled>false</snapEnabled><snapValue>1.0</snapValue><timeDisplay>0</timeDisplay><timeUnit>5</timeUnit></timeState>
+      <timeState>
+        <pixelSecond>64</pixelSecond>
+        <snapEnabled>false</snapEnabled>
+        <snapValue>1.0</snapValue>
+        <timeDisplay>0</timeDisplay>
+        <timeUnit>5</timeUnit>
+      </timeState>
       <soundLayer name='' muted='false' solo='false' heightIndex='0'>
         <noteProcessorChain/>
         <soundObject type='blue.soundObject.GenericScore'>
@@ -203,7 +283,6 @@ f2 0 4096 10 1</tables>
           <repeatPoint>-1.0</repeatPoint>
           <noteProcessorChain/>
           <score>i1  0 68
-i99 0 68
 i2     0.00000000 6    1.2 7300
 i2     0.18695637 6    1.3 8100
 i2     0.45093515 6    1.3 5550
@@ -1819,7 +1898,10 @@ i2    60.00000000 6    0.2 1170</score>
       </soundLayer>
     </soundObject>
   </score>
-  <scratchPadData><isWordWrapEnabled>true</isWordWrapEnabled><scratchText/></scratchPadData>
+  <scratchPadData>
+    <isWordWrapEnabled>true</isWordWrapEnabled>
+    <scratchText/>
+  </scratchPadData>
   <noteProcessorChainMap/>
   <renderStartTime>0.0</renderStartTime>
   <renderEndTime>-1.0</renderEndTime>
@@ -1834,8 +1916,23 @@ i2    60.00000000 6    0.2 1170</score>
       <scaleName>12TET</scaleName>
       <baseFrequency>261.625565</baseFrequency>
       <octave>2.0</octave>
-      <ratios><ratio>1.0</ratio><ratio>1.0594630943592953</ratio><ratio>1.122462048309373</ratio><ratio>1.1892071150027212</ratio><ratio>1.2599210498948734</ratio><ratio>1.3348398541700346</ratio><ratio>1.4142135623730954</ratio><ratio>1.498307076876682</ratio><ratio>1.5874010519682</ratio><ratio>1.6817928305074297</ratio><ratio>1.7817974362806794</ratio><ratio>1.887748625363388</ratio></ratios>
+      <ratios>
+        <ratio>1.0</ratio>
+        <ratio>1.0594630943592953</ratio>
+        <ratio>1.122462048309373</ratio>
+        <ratio>1.1892071150027212</ratio>
+        <ratio>1.2599210498948734</ratio>
+        <ratio>1.3348398541700346</ratio>
+        <ratio>1.4142135623730954</ratio>
+        <ratio>1.498307076876682</ratio>
+        <ratio>1.5874010519682</ratio>
+        <ratio>1.6817928305074297</ratio>
+        <ratio>1.7817974362806794</ratio>
+        <ratio>1.887748625363388</ratio>
+      </ratios>
     </scale>
   </midiInputProcessor>
-  <pluginData><blueDataObject bdoType='blue.clojure.project.ClojureProjectData'/></pluginData>
+  <pluginData>
+    <blueDataObject bdoType='blue.clojure.project.ClojureProjectData'/>
+  </pluginData>
 </blueData>

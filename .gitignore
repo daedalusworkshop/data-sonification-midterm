@@ -1,0 +1,12 @@
+# Backup files
+*.blue~
+*.bak
+
+# OS
+.DS_Store
+
+# Audio renders (large binary files)
+*.mp4
+*.wav
+*.aif
+*.aiff
